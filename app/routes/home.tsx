@@ -1,6 +1,7 @@
+import ResumeCard from "~/components/ResumeCard";
+import { resumes } from "~/constants";
+import type { Route } from "../../types/app/routes/+types/home";
 import Navbar from "../components/Navbar";
-import type { Route } from "./+types/home";
-
 
 export function meta({ }: Route.MetaArgs) {
   return [
@@ -10,21 +11,27 @@ export function meta({ }: Route.MetaArgs) {
 }
 
 export default function Home() {
-  return <main className="bg-[url('/images/bg-main.svg')] bg-cover">
-    <Navbar />
-    <section className="main-section">
-      <div className="page-heading">
-        <h1>Find Your ATS Score & Resume Rating.</h1>
-      </div>
-    </section>
+  return (
+    <main className="bg-[url('/images/bg-main.svg')] bg-cover">
+      <Navbar />
+      <section className="main-section">
+        <div className="page-heading py-16">
+          <h1>Find Your ATS Score & Resume Rating.</h1>
 
-    {[
-      {
-        title: "Upload Your Resume",
-        description:
-          "Easily upload your resume in various formats including PDF, DOCX, and TXT. Our system supports multiple file types to ensure a seamless experience.",
-        imageUrl: "/images/feature-upload.svg",
-      }
-    ]}
-  </main>
+          <h2>
+            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Quam, dicta?
+          </h2>
+        </div>
+        {resumes.length > 0 && (
+          <div className="resumes-section overflow-hidden">
+            {resumes.map((resume) => (
+              <ResumeCard key={resume.id} resume={resume} />
+            ))}
+          </div>
+        )
+        }
+      </section>
+
+    </main>
+  );
 }
